@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数字疗法 DTx 总结、产品、领域与政策法规</title>
+  <style>
+    :root {
+      --ink: #18232b;
+      --muted: #61717b;
+      --line: #dbe4e8;
+      --bg: #f5f7f8;
+      --panel: #ffffff;
+      --accent: #0d7774;
+      --accent-2: #b54b32;
+      --soft: #e8f5f3;
+      --soft-2: #fff1ea;
+      --soft-3: #eef2fb;
+      --shadow: 0 10px 26px rgba(24, 35, 43, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(120deg, #fff 0%, #e8f5f3 56%, #fff1ea 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    .hero { padding: 40px 0 28px; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-weight: 800; }
+    h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 50px); line-height: 1.08; letter-spacing: 0; }
+    h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.22; letter-spacing: 0; }
+    h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.28; letter-spacing: 0; }
+    .lead { max-width: 960px; margin: 0; color: #2e414b; font-size: 18px; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; }
+    nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    section { padding: 30px 0; }
+    .grid { display: grid; gap: 14px; }
+    .two { grid-template-columns: repeat(2, 1fr); }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .four { grid-template-columns: repeat(4, 1fr); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .summary-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .num {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: var(--soft);
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .meta { margin: 0; color: var(--muted); font-size: 14px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #0b5e5b;
+      border: 1px solid #cce8e5;
+      font-size: 13px;
+    }
+    .tag.warn { background: var(--soft-2); color: #8b3a24; border-color: #ffd6c4; }
+    .tag.blue { background: var(--soft-3); color: #34436a; border-color: #d8def2; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td { border-bottom: 1px solid var(--line); padding: 11px; vertical-align: top; text-align: left; }
+    th { background: #edf6f5; color: #21343c; }
+    tr:last-child td { border-bottom: 0; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 16px 0;
+    }
+    input[type="search"] {
+      width: min(540px, 100%);
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 15px;
+    }
+    button.item {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+      color: inherit;
+      font: inherit;
+    }
+    button.item:hover { transform: translateY(-2px); border-color: #8dc5c0; }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #f0f4f5;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      padding: 8px;
+    }
+    .country-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    dialog {
+      width: min(1040px, calc(100% - 30px));
+      border: 0;
+      border-radius: 8px;
+      padding: 0;
+      box-shadow: 0 30px 90px rgba(0,0,0,.32);
+    }
+    dialog::backdrop { background: rgba(16, 24, 30, .55); }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .close {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      min-width: 38px;
+      height: 38px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .modal-body { padding: 20px; background: #fbfcfd; max-height: 78vh; overflow: auto; }
+    .detail-layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; }
+    .detail-layout img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .facts { display: grid; gap: 10px; }
+    .fact {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .fact b { display: block; margin-bottom: 4px; color: #24343c; }
+    .definition-table td:first-child { min-width: 190px; font-weight: 700; }
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 920px) {
+      .two, .three, .four, .detail-layout { grid-template-columns: 1fr; }
+      .hero { padding-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <p class="eyebrow">Digital Therapeutics - DTx</p>
+      <h1>数字疗法 DTx：定义、应用领域、产品、获批趋势与政策法规</h1>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#definition">DTx 是什么</a>
+      <a href="#areas">涉及领域</a>
+      <a href="#products">有哪些产品</a>
+      <a href="#approval">获批趋势</a>
+      <a href="#policies">政策法规</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="definition">
+      <div class="wrap">
+        <h2>1. DTx 是什么：各机构定义对比</h2>
+        <p class="meta">不同机构表述略有差异，但共同点是：DTx 是以软件为核心、面向患者、具有临床证据支持的治疗性干预，目标是预防、管理、治疗或缓解疾病。</p>
+        <div class="table-wrap" style="margin-top:14px">
+          <table class="definition-table">
+            <thead>
+              <tr>
+                <th>机构/来源</th>
+                <th>定义</th>
+                <th>特征</th>
+                <th>使用者</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>韩国食品药品安全部</td><td>软件是一种医疗器械，可向患者提供基于证据的治疗干预，用于预防、管理或治疗医学障碍或疾病。</td><td>SaMD 可预防、管理和治疗疾病。</td><td>患者</td></tr>
+              <tr><td>数字疗法联盟 DTA</td><td>数字疗法使用基于证据、经过临床评估的软件，直接向患者提供医疗干预，用于治疗、管理和预防广泛的疾病和障碍。</td><td>SaMD 可预防、管理和治疗疾病。</td><td>患者</td></tr>
+              <tr><td>德国《数字医疗法》</td><td>DTx 被描述为低风险医疗器械，可诊断、监测、治疗和/或缓解疾病，或支持这些功能。实施前，应用需列入德国数字健康应用目录，患者需获得医生或治疗师处方，或证明相应适应症。</td><td>作为医疗器械的数字健康应用，用于诊断、监测、治疗和/或缓解疾病。</td><td>患者，或患者与医疗服务提供者</td></tr>
+              <tr><td>中国数字疗法白皮书</td><td>DTx 是由软件程序驱动、基于循证医学的医学干预程序，用于治疗、管理或预防疾病。</td><td>软件驱动的医疗器械，用于治疗、管理或预防疾病。</td><td>患者</td></tr>
+              <tr><td>美国设备/软件功能与移动医疗应用政策</td><td>一种软件应用形式，用于诊断、治疗、缓解和/或预防疾病，或处理影响人体的其他问题。</td><td>软件驱动的医疗器械，用于诊断、治疗、缓解和/或预防疾病。</td><td>患者或医疗服务提供者</td></tr>
+              <tr><td>欧洲数据保护监督机构</td><td>DTx 是由软件驱动的、基于证据的治疗干预，用于预防、管理或治疗医学障碍或疾病。换言之，DTx 是面向患者的软件应用，可帮助患者治疗、预防或管理疾病，并具有已被证明的临床获益。</td><td>软件驱动的医疗器械，用于治疗、管理或预防疾病。</td><td>患者</td></tr>
+              <tr><td>日本药机法相关表述</td><td>DTx 是一种新的治疗选择，通过数字设备交付的软件应用程序为疾病提供治疗，并正在将范围扩展到疾病预防和管理。</td><td>SaMD 可预防、管理和治疗疾病。</td><td>患者</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid three" style="margin-top:14px">
+          <div class="card summary-row"><div class="num">01</div><div><h3>核心载体是软件</h3><p class="meta">可以是 App、Web 平台、游戏、VR、算法系统，也可与传感器、可穿戴设备和医疗器械结合。</p></div></div>
+          <div class="card summary-row"><div class="num">02</div><div><h3>核心门槛是证据</h3><p class="meta">区别于普通健康管理工具，DTx 通常需要临床评价、真实世界证据或受控研究来证明安全性和有效性。</p></div></div>
+          <div class="card summary-row"><div class="num">03</div><div><h3>核心价值是干预</h3><p class="meta">不是单纯记录数据，而是向患者交付可改变症状、行为、功能或疾病结局的治疗性干预。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="wrap">
+        <h2>2. 涉及领域及文献</h2>
+        <div id="areaGrid" class="grid three" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <h2>3. 有哪些产品：代表性 DTx 产品库</h2>
+        <p class="meta">产品以 DTA Product Library 中已抓取的条目为基础，并补充国家/年份/准入信息。未能从现有资料确认的内容已标注“待官方目录核验”。</p>
+        <div class="toolbar">
+          <input id="productSearch" type="search" placeholder="搜索产品、公司、疾病领域、国家..." />
+        </div>
+        <div id="productGrid" class="grid three"></div>
+      </div>
+    </section>
+
+    <section id="approval">
+      <div class="wrap">
+        <h2>4. 国内外数字疗法获批情况、发展趋势和产品特性</h2>
+        <div class="grid four">
+          <div class="card summary-row"><div class="num">507</div><div><h3>四国总申请/产品</h3><p class="meta">文章识别中国、美国、德国、比利时共 507 项符合 DTx 定义的获批申请或产品。</p></div></div>
+          <div class="card summary-row"><div class="num">235</div><div><h3>中国</h3><p class="meta">数量最多，主要聚焦疾病治疗，尤其神经系统和眼科。</p></div></div>
+          <div class="card summary-row"><div class="num">192</div><div><h3>美国</h3><p class="meta">起步最早，侧重疾病管理，支付路径多元但分散。</p></div></div>
+          <div class="card summary-row"><div class="num">55</div><div><h3>德国</h3><p class="meta">DiGA 路径成熟，精神和行为障碍治疗占比较高。</p></div></div>
+        </div>
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th>比较维度</th><th>中国</th><th>美国</th><th>德国</th><th>比利时</th></tr></thead>
+            <tbody>
+              <tr><td>获批/纳入数量</td><td>235 项</td><td>192 项</td><td>55 项</td><td>25 项</td></tr>
+              <tr><td>发展节奏</td><td>2020 年后批准数量快速增长，地方政策推动明显。</td><td>2017 年 reSET 后形成标志性起点，2023 年有所反弹但行业商业化压力明显。</td><td>2020 年 DiGA 快速审批流程后增长，近年趋于规范和严格。</td><td>2018 年推出 mHealth Belgium 平台，但文章指出部分批准时间信息不完整。</td></tr>
+              <tr><td>主要功能定位</td><td>疾病治疗为主，文章统计约 88.09%。</td><td>疾病管理为主，文章统计约 52.60%。</td><td>疾病治疗为主，文章统计约 83.64%。</td><td>疾病管理为主，文章统计约 72.00%。</td></tr>
+              <tr><td>重点疾病领域</td><td>神经系统、眼科、认知障碍、睡眠相关产品较突出。</td><td>内分泌、代谢、循环系统、慢病管理和精神行为相关产品较多。</td><td>精神和行为障碍占比高，CBT 类产品突出。</td><td>慢病管理、健康状态监测和移动医疗工具占比较高。</td></tr>
+              <tr><td>主要技术/干预</td><td>在线远程医疗、计算机化认知矫正、软件治疗程序。</td><td>移动医疗、健康状态监测、远程数据反馈。</td><td>认知行为疗法 CBT、数字化心理治疗课程。</td><td>移动医疗和健康状态监测。</td></tr>
+              <tr><td>支付特点</td><td>基本医保覆盖尚不成熟，海南探索商业保险和地方试点。</td><td>商业保险、雇主、Medicare Advantage、Medicaid 州项目、自费等并存。</td><td>DiGA 目录内产品可由法定医保报销，处方路径清晰。</td><td>平台化准入与报销探索并行，具体产品支付需逐项确认。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid three" style="margin-top:14px">
+          <div class="card"><h3>发展趋势</h3><p class="meta">DTx 正从单点 App 走向“软件 + 设备 + 医生工作流 + 支付路径”的综合服务。慢病管理、精神心理、睡眠、康复和儿童/老年人场景会继续扩展。</p></div>
+          <div class="card"><h3>产品特性</h3><p class="meta">成熟产品通常具备明确适应症、患者端干预、临床证据、数据安全机制、医生或支付方使用入口，以及可持续随访/依从性设计。</p></div>
+          <div class="card"><h3>主要挑战</h3><p class="meta">临床证据、长期依从性、医生接受度、支付报销、数据安全、监管边界和商业模式，是各国共同面对的瓶颈。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies">
+      <div class="wrap">
+        <h2>5. 相关政策法规：先总结，再按国家查看</h2>
+        <div class="grid three">
+          <div class="card summary-row"><div class="num">A</div><div><h3>界定审批</h3><p class="meta">明确 DTx 是否属于医疗器械软件、适用风险等级、证据要求和审批路径。</p></div></div>
+          <div class="card summary-row"><div class="num">B</div><div><h3>服务监管</h3><p class="meta">强调安全性、有效性、临床验证、网络安全、隐私保护、上市后监督和医生工作流。</p></div></div>
+          <div class="card summary-row"><div class="num">C</div><div><h3>支付报销</h3><p class="meta">德国、英国、日本等已有较清晰路径；中国以海南商业保险和地方试点为代表继续探索。</p></div></div>
+        </div>
+        <div id="policyGrid" class="grid three" style="margin-top:14px"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detailDialog">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle" style="margin-bottom:4px"></h2>
+        <p id="modalSub" class="meta"></p>
+      </div>
+      <button class="close" id="closeDialog" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <p>资料来源：DTA Product Library、桌面“中心外快/数字疗法/文献”PDF 文本提取、微信公众号文章《国内外数字疗法获批情况、发展趋势和产品特性》《数字疗法的国内外政策对比分析》。骨质疏松 PDF 因文件结构异常未能提取正文，相关内容需以后续可读版本校验。</p>
+    </div>
+  </footer>
+
+  <script>
+    const areas = [
+      {name:"慢病管理", docs:"2 型糖尿病、高血压、哮喘相关综述", tags:["糖尿病","高血压","哮喘","COPD"], people:"需要长期自我管理、生活方式调整和指标监测的慢病患者。", scene:"居家血糖/血压/肺功能监测，饮食运动管理，用药提醒，异常指标预警，远程随访和医生端数据回看。", intervention:"App + 可穿戴设备/家用设备；个性化饮食运动建议；血糖仪、血压计、智能吸入器、肺功能设备；健康教育和远程教练。", value:"提高依从性和自我管理能力，减少急性发作或并发症风险，使院外管理可视化、连续化。", evidence:"文献强调糖尿病、高血压和哮喘是 DTx 最典型应用场景，适合通过软件持续干预行为和指标。"},
+      {name:"精神心理", docs:"数字疗法在精神疾病诊疗中的发展", tags:["抑郁","焦虑","PTSD","成瘾","ADHD"], people:"轻中度精神心理问题患者、慢病伴心理症状者，以及需要低污名化支持的人群。", scene:"情绪记录、生态瞬时评估、数字 CBT、正念训练、音乐放松、VR 暴露治疗、AI 辅助咨询和复发预防。", intervention:"CBT、行为激活、认知重构、暴露训练、游戏化注意力训练、数字治疗师或机器人辅助。", value:"降低求助门槛，减少污名，提高治疗可及性和依从性，并为医生提供动态症状数据。", evidence:"德国 DiGA 产品中精神和行为障碍占比较高；多篇文献把 CBT 类数字疗法视为成熟方向。"},
+      {name:"睡眠障碍", docs:"数字疗法在睡眠障碍患者中的应用进展", tags:["失眠","CBT-I","睡眠日记"], people:"失眠患者、伴焦虑抑郁或慢病的睡眠问题人群。", scene:"睡眠评估、睡眠日记、可穿戴监测、数字 CBT-I、睡眠限制、刺激控制、放松训练和复发预防。", intervention:"在线 CBT-I 课程、动态卧床时间建议、睡眠卫生教育、认知治疗、放松/正念训练。", value:"改善睡眠质量，降低负性情绪，减少线下心理治疗资源不足的问题。", evidence:"Sleepio、HelloBetter Sleep、SleepQ 等产品说明睡眠是数字疗法商业化和支付探索较活跃的场景。"},
+      {name:"疼痛管理", docs:"数字疗法在慢性疼痛诊疗中的应用进展", tags:["慢性疼痛","下背痛","偏头痛","术后疼痛"], people:"慢性疼痛、肌肉骨骼疼痛、术后疼痛或疼痛伴焦虑睡眠问题患者。", scene:"疼痛评分、活动目标、运动指导、疼痛认知调整、VR 分散注意、放松训练、远程康复。", intervention:"CBT、ACT、运动处方、肌电生物反馈、VR、音乐/冥想和数字教练。", value:"帮助患者降低疼痛灾难化和回避行为，提升活动能力和长期自我管理。", evidence:"文献提示慢性疼痛常伴焦虑、睡眠问题和抑郁，适合用数字疗法持续干预心理和行为。"},
+      {name:"神经系统与康复", docs:"癫痫、脑卒中后康复、认知障碍相关文献", tags:["癫痫","脑卒中","认知训练","语言康复"], people:"癫痫患者、脑卒中后患者、认知功能下降或神经康复需求人群。", scene:"癫痫发作监测/预测，服药提醒，脑卒中后认知训练、语言训练、上肢精细运动、步态和平衡训练。", intervention:"可穿戴监测、智能手表、VR/游戏化康复、机器学习、在线训练平台和家庭康复系统。", value:"把高频康复从医院延伸到家庭，提高训练频次和数据追踪能力，减少发作或功能退化风险。", evidence:"中国获批产品中神经系统占比较高，认知矫正和康复训练是国内 DTx 重要方向。"},
+      {name:"骨科与运动康复", docs:"骨科康复新前景：数字疗法", tags:["骨科术后","运动损伤","肌骨疼痛"], people:"骨科术后、运动损伤、关节置换、长期肌骨疼痛和康复资源不足人群。", scene:"院后居家康复、动作质量反馈、术后活动监测、个性化训练计划、心理支持和复诊管理。", intervention:"App 训练视频、可穿戴传感器、视觉捕捉、AI 动作识别、远程康复师管理。", value:"弥补康复资源不足，减少“重手术轻康复”，提升训练依从性，降低再入院和并发症风险。", evidence:"文献举例 Limber Health、MoveUP、Hospital Fit 等数字康复工具，强调术后和保守治疗均可应用。"},
+      {name:"儿科护理", docs:"数字疗法在儿科护理中的应用进展", tags:["儿童慢病","ADHD","孤独症","护理教育"], people:"儿童慢病患者、行为发育问题儿童、围手术期患儿及其家庭照护者。", scene:"儿童健康教育、用药依从性、疼痛/焦虑缓解、康复训练、远程监测、家长照护指导。", intervention:"游戏化 App、VR、可穿戴设备、远程护理平台、家庭任务和奖励机制。", value:"降低儿童治疗抵触，提升家长参与和家庭照护质量，使护理干预从院内延伸至家庭。", evidence:"文献指出儿科场景强调趣味性、依从性和家庭共同参与，是 DTx 的重要潜在方向。"},
+      {name:"眼科与视觉训练", docs:"白皮书及获批趋势文章", tags:["弱视","近视防控","视觉训练"], people:"儿童弱视、青少年近视防控和视觉功能训练人群。", scene:"视觉训练、近视风险管理、家庭训练任务、医生端进展查看。", intervention:"软件化视觉训练、游戏化任务、训练进度记录和远程随访。", value:"治疗周期长、家长支付意愿相对明确，适合软件化、家庭化和持续化管理。", evidence:"获批趋势文章指出中国眼科 DTx 产品占比较高，儿童弱视和青少年近视防控是重要方向。"},
+      {name:"预防与风险预警", docs:"白皮书、慢病和癫痫文献", tags:["早筛","预警","治未病"], people:"高风险慢病人群、糖尿病前期、哮喘急性发作风险、癫痫发作风险和老年人。", scene:"异常指标提醒、发作预测、生活方式干预、复发预防、跌倒/骨健康风险管理。", intervention:"连续数据监测、算法预警、个性化反馈、远程医生沟通。", value:"把治疗前移到早期识别和持续管理阶段，减少急诊和住院风险。", evidence:"文献普遍认为预防、管理、治疗是 DTx 的三类功能，但预防类产品获批比例仍较低。"}
+    ];
+
+    const products = [
+      {name:"Dario Platform", company:"Dario Health", country:"美国/多国", year:"按组件与项目而定", status:"数字慢病管理平台，具体获批需按组件核验", area:"糖尿病、高血压、体重、疼痛和行为健康", image:"https://dtxalliance.org/wp-content/uploads/2024/02/NEW-logo-2022-color-300x300.png", url:"https://dtxalliance.org/products/dario-platform/", scene:"通过 App、联网血糖仪、血压计、体重秤等设备，以及数字教练/人工教练，帮助患者在家持续管理血糖、血压、体重和行为健康。", mechanism:"个性化慢病管理、数据反馈、行为支持和远程健康教练。", payment:"常见路径包括雇主、健康计划、商业保险或项目采购；是否报销取决于支付方合同。"},
+      {name:"Daylight", company:"Big Health", country:"英国/美国", year:"待官方目录核验", status:"焦虑数字 CBT 产品", area:"广泛性焦虑障碍", image:"https://dtxalliance.org/wp-content/uploads/2021/10/hand1-daylight-500x616.png", url:"https://dtxalliance.org/products/daylight/", scene:"成人焦虑患者可在手机中完成短时 CBT 课程，处理担忧、紧张和焦虑思维。", mechanism:"基于 CBT 的数字化焦虑干预，以每日练习方式使用。", payment:"可通过健康计划、雇主福利、自费或所在国家准入机制获得，具体覆盖需核验。"},
+      {name:"EndeavorOTC", company:"Akili", country:"美国", year:"2023", status:"OTC 成人 ADHD 注意力训练产品", area:"成人 ADHD", image:"https://dtxalliance.org/wp-content/uploads/2024/02/appStore_FocusScore-1-500x281.png", url:"https://dtxalliance.org/products/endeavorotc/", scene:"18 岁及以上 ADHD 成人以游戏形式训练注意力控制，用于改善专注力、ADHD 症状和日常功能。", mechanism:"动作视频游戏式注意力训练，面向非处方使用。", payment:"OTC 产品通常可自费购买；是否纳入保险或雇主福利取决于支付方政策。"},
+      {name:"EndeavorRx", company:"Akili", country:"美国", year:"2020", status:"FDA De Novo 授权，处方数字疗法", area:"儿童/青少年 ADHD", image:"https://dtxalliance.org/wp-content/uploads/2021/10/DSCF6381_kh21-500x616.jpg", url:"https://dtxalliance.org/products/endeavor/", scene:"8-17 岁 ADHD 儿童在治疗计划中使用，通常与药物、教育或临床干预配合。", mechanism:"处方型视频游戏疗法，用于改善注意功能。", payment:"可能通过商业保险、雇主福利、自费或项目采购实现，具体以支付方覆盖为准。"},
+      {name:"Freespira", company:"Freespira, Inc.", country:"美国", year:"已 FDA cleared，年份按适应症核验", status:"FDA cleared 呼吸生物反馈疗法", area:"PTSD、惊恐障碍、惊恐/焦虑发作", image:"https://dtxalliance.org/wp-content/uploads/2021/01/Freespira_Flag_logo_FullColor_20201106_Flag_Vert-400x404-1-297x300.png", url:"https://dtxalliance.org/products/freespira/", scene:"患者在家中使用传感器和 App 完成约 28 天呼吸训练，并接受远程教练支持。", mechanism:"通过呼吸生物反馈调节 CO2 相关异常呼吸模式，减少惊恐和 PTSD 症状。", payment:"覆盖通常依赖健康计划、雇主、退伍军人系统或自费安排。"},
+      {name:"gameChange", company:"RealizedCare", country:"英国", year:"待官方目录核验", status:"VR 自动化 CBT 产品", area:"广场恐惧性回避和痛苦", image:"https://dtxalliance.org/wp-content/uploads/2024/03/gameChange_logo-300x300.png", url:"https://dtxalliance.org/products/gamechange/", scene:"有精神病性障碍且因焦虑回避日常活动的人群，通过 VR 场景练习外出和社交任务。", mechanism:"VR 自动化 CBT，提供渐进式暴露训练。", payment:"支付依赖 NHS 或机构采购、研究项目及当地服务配置。"},
+      {name:"HelloBetter Chronic Pain", company:"GET.ON Institut", country:"德国", year:"DiGA 年份需目录核验", status:"DiGA 路径相关产品", area:"慢性疼痛", image:"https://dtxalliance.org/wp-content/uploads/2022/04/Product-in-Action-11.04-500x287.png", url:"https://dtxalliance.org/products/hellobetter-chronicpain/", scene:"慢性疼痛患者通过 12 周在线课程降低疼痛对生活活动的干扰。", mechanism:"CBT 和 ACT 相结合，训练疼痛接纳、活动管理和心理应对。", payment:"德国 DiGA 目录内产品可处方并由法定医保报销，需按目录核验具体状态。"},
+      {name:"HelloBetter Diabetes", company:"GET.ON Institut", country:"德国", year:"DiGA 年份需目录核验", status:"DiGA 路径相关产品", area:"糖尿病伴抑郁症状", image:"https://dtxalliance.org/wp-content/uploads/2022/04/Product-in-Action-11.04-500x287.png", url:"https://dtxalliance.org/products/hellobetter-diabetes/", scene:"1 型或 2 型糖尿病合并抑郁症状的成人在线使用。", mechanism:"CBT、心理教育、行为激活、问题解决和反刍应对训练。", payment:"德国 DiGA 体系下，符合目录要求的产品可处方并由法定医保支付。"},
+      {name:"HelloBetter Panic", company:"GET.ON Institut", country:"德国", year:"DiGA 年份需目录核验", status:"DiGA 路径相关产品", area:"惊恐障碍，伴或不伴广场恐惧", image:"https://dtxalliance.org/wp-content/uploads/2022/09/Panic_in_Action-500x294.png", url:"https://dtxalliance.org/products/hellobetter-panic-and-agoraphobia/", scene:"惊恐障碍患者通过在线课程完成暴露练习、认知重构和复发预防。", mechanism:"12 周 CBT 项目，目标是减少惊恐和回避行为。", payment:"德国 DiGA 路径可能支持处方和法定医保报销，具体依产品列名和诊断条件而定。"},
+      {name:"HelloBetter Sleep", company:"GET.ON Institut", country:"德国", year:"DiGA 年份需目录核验", status:"DiGA 列名产品", area:"失眠", image:"https://dtxalliance.org/wp-content/uploads/2023/05/HelloBetter-Sleep-1-500x339.png", url:"https://dtxalliance.org/products/hellobetter-sleep/", scene:"成人失眠患者通过 12 周、8 个单元的在线 CBT-I 课程改善睡眠。", mechanism:"睡眠卫生、睡眠限制、刺激控制、放松、行为激活、认知策略和复发预防。", payment:"DTA 页面提到在德国作为 DiGA 列名，诊断或处方可获得报销；无诊断者可自费或通过照护提供方获得。"},
+      {name:"HelloBetter Stress and Burnout", company:"GET.ON Institut", country:"德国", year:"DiGA 年份需目录核验", status:"DiGA 路径相关产品", area:"压力和职业倦怠", image:"https://dtxalliance.org/wp-content/uploads/2022/04/Product-in-Action-11.04-500x287.png", url:"https://dtxalliance.org/products/hellobetter-stress-and-burnout/", scene:"压力高、职业倦怠或伴随睡眠/焦虑/抑郁问题的人群在线使用。", mechanism:"12 周 CBT 压力管理项目，覆盖情绪耗竭、压力反应和工作相关问题。", payment:"德国市场可通过 DiGA 或机构采购路径获得，具体报销取决于产品列名和保险规则。"},
+      {name:"HelloBetter Vaginismus Plus", company:"GET.ON Institut", country:"德国", year:"DiGA 年份需目录核验", status:"女性盆底/疼痛相关数字疗法", area:"阴道痉挛、性交痛、GPPPD", image:"https://dtxalliance.org/wp-content/uploads/2022/05/Vaginismus-in-Action-11.04-500x326.png", url:"https://dtxalliance.org/products/hellobetter-vaginismus/", scene:"存在插入相关疼痛、焦虑或不适的成人在家中进行结构化训练。", mechanism:"CBT、性健康教育、放松、盆底训练、感官聚焦和扩张器练习。", payment:"可能通过德国 DiGA/保险、医疗机构或自费获得，具体以产品所在市场和支付方规则为准。"},
+      {name:"JOGO-Gx", company:"JOGO Health", country:"美国", year:"待官方目录核验", status:"肌电生物反馈数字疗法", area:"偏头痛、慢性下背痛", image:"https://dtxalliance.org/wp-content/uploads/2021/01/jogo-2-1.png", url:"https://dtxalliance.org/products/jogo-gx/", scene:"患者使用 EMG 传感器和 App 进行家庭训练，缓解疼痛相关肌肉紧张。", mechanism:"肌电生物反馈，打断疼痛、焦虑和肌肉紧张循环。", payment:"可能通过医疗机构、保险合同或自费使用，需按具体市场核验。"},
+      {name:"Leva", company:"Axena Health", country:"美国", year:"FDA cleared，年份需核验", status:"盆底肌训练处方/器械结合产品", area:"女性尿失禁、慢性粪失禁", image:"https://dtxalliance.org/wp-content/uploads/2021/09/leva-product-high-res.png", url:"https://dtxalliance.org/products/leva/", scene:"女性患者在家用阴道内运动传感器和 App 指导盆底肌训练。", mechanism:"实时运动传感、训练反馈、症状和进展监测。", payment:"美国支付可能通过处方、医疗福利或自费路径实现，具体取决于保险覆盖和临床服务安排。"},
+      {name:"Propeller", company:"Propeller Health", country:"美国/多国", year:"FDA cleared，年份按组件核验", status:"吸入器传感器和呼吸慢病管理平台", area:"哮喘、COPD", image:"https://dtxalliance.org/wp-content/uploads/2021/01/propeller.jpg", url:"https://dtxalliance.org/products/propeller/", scene:"传感器安装在吸入器上，自动记录用药、提醒依从性，并为患者和医生提供趋势数据。", mechanism:"吸入器传感器、App、触发因素识别和远程数据共享。", payment:"常见路径是健康计划、医疗机构、雇主或慢病管理项目采购。"},
+      {name:"Sleepio", company:"Big Health", country:"英国/美国", year:"英国 NICE 2022 推荐", status:"数字 CBT-I 失眠干预", area:"失眠", image:"https://dtxalliance.org/wp-content/uploads/2021/10/hand1-Sleepio_HelpMeSleep_LARGE-1-4-378x616.png", url:"https://dtxalliance.org/products/sleepio/", scene:"成人失眠患者通过数字课程和睡眠日记获得 CBT-I 支持。", mechanism:"6 次课程、睡眠日记、CBT-I 技术和个性化睡眠建议。", payment:"可作为自助工具或由健康计划、雇主、NHS/机构项目提供，具体覆盖取决于地区和合同。"},
+      {name:"SleepQ", company:"WELT", country:"韩国", year:"2024 前后，需官方目录核验", status:"韩国 CBT-I 数字疗法", area:"失眠", image:"https://dtxalliance.org/wp-content/uploads/2024/04/sleepq_mockup-500x375.png", url:"https://dtxalliance.org/products/sleepq/", scene:"韩国成人失眠患者在医生处方或医疗服务场景中使用。", mechanism:"CBT-I App，基于睡眠日记提供卧床时间建议、睡眠卫生、刺激控制、认知治疗和放松训练。", payment:"韩国 DTx 可通过临时国家报销机制，在指定研究或临床试验机构内对处方患者选择性报销。"},
+      {name:"Welldoc App", company:"Welldoc", country:"美国", year:"BlueStar 2010 年代获 FDA cleared，平台持续迭代", status:"慢病数字健康/数字疗法平台", area:"糖尿病、前驱糖尿病、高血压、心衰、体重管理", image:"https://dtxalliance.org/wp-content/uploads/2021/09/Welldoc-500x447.png", url:"https://dtxalliance.org/products/welldoc-app/", scene:"多病种慢病患者通过 App 记录健康数据并获得个性化数字教练建议。", mechanism:"AI 驱动健康指导、血糖/药物/行为数据整合、实时反馈和部分处方胰岛素管理支持。", payment:"通常通过雇主、健康计划、医疗机构或商业保险项目部署。"}
+    ];
+
+    const policies = [
+      {country:"美国", summary:"风险分级清晰，审批路径包括豁免、510(k)、De Novo 和 PMA；支付侧以商业保险、雇主、Medicare Advantage、Medicaid 州项目和自费等多元路径为主。", rows:[
+        ["数字健康创新行动计划","2017 年，FDA 发布，规范数字健康产品准入，尤其是可诊断疾病的移动医疗技术。","准入、监管"],
+        ["软件预认证试点计划","为更新速度较快的软件探索更灵活的准入路径。","准入、监管"],
+        ["510(k)","证明与已上市医疗器械实质等同即可申请。","审批"],
+        ["De Novo","适用于无同类已上市产品但风险可控的创新医疗器械。reSET 于 2017 年以该方式获批。","审批"],
+        ["PMA 上市前批准","适用于高风险 III 类医疗器械，审查最严格。","审批"]
+      ]},
+      {country:"英国", summary:"强调证据标准、风险分类、数据合规和 NHS 应用条件。文章指出英国已有针对 DTx 的医保报销相关政策。", rows:[
+        ["《数字健康技术的证据标准框架》","2018 年 NICE 发布，将 DHT 评估分为节省成本/提高效率、疾病管理、治疗及诊断三类。","证据评价、准入"],
+        ["MHRA 风险分类监管","制造商完成 CE 标志等级自评，并满足相关医疗器械与数据合规要求。","监管"],
+        ["GDPR/隐私安全要求","DTx 需满足数据保护和隐私安全要求。","数据合规"],
+        ["NHS 推广配套条件","包括 App 平台、合规营销声明、隐私安全指南、医疗指南、价值激励和互操作性标准等。","应用管理、支付准备"]
+      ]},
+      {country:"德国", summary:"DiGA 是目前最成熟的专门路径之一，覆盖审批、目录、处方和法定医保支付。", rows:[
+        ["《数码卫生应用条例》DiGAV","2021 年通过，规范 DiGA 申请程序、界定范围和目录。","准入、审批"],
+        ["DiGA 目录","符合条件的数字健康应用可进入目录，医生可处方，患者也可凭适应症申请。","服务管理、支付"],
+        ["BfArM 独立审批制度","医疗应用程序专门化审批，强调监管主体独立和流程专门化。","审批、监管"],
+        ["临床验证要求","需证明至少一项积极医疗保健效果，可体现为临床收益或诊疗流程优化。","证据评价"],
+        ["法定医保报销","目录内产品由法定医保支付，形成处方和报销闭环。","支付"]
+      ]},
+      {country:"日本", summary:"PMDA 负责审评，MHLW 评价保险适用性。高血压 DTx CureApp HT 是文章提到的代表性支付案例。", rows:[
+        ["PMDA 审评机制","新产品和创新产品需临床试验等高水平证据，类似已上市器械产品可降低证据要求。","审批、监管"],
+        ["MHLW 保险适用评价","产品获批后由厚生劳动省基于保险适用可能性进行评价。","支付"],
+        ["CureApp HT","2021 年验证高血压 DTx 有效性并进行成本-效益评估，2022 年获医疗保险报销批准。","审批、支付"]
+      ]},
+      {country:"韩国", summary:"MFDS 发布 DTx 评测及审批指南，明确 DTx 需属于医疗设备软件、用于预防/管理/治疗，并具备临床证据支持的行动机制。", rows:[
+        ["《DTx 评测及审批指南（行业版）》","2020 年 MFDS 发布，明确 DTx 审批范围和标准。","定义、审批"],
+        ["MFDS 审查机制","审查预期用途、工作机制、性能、开发、临床试验及海外使用情况。","审批、监管"],
+        ["Somzz","2023 年 2 月获 MFDS 批准，用于改善失眠症状。","产品审批"],
+        ["临时报销探索","文章和 DTA 资料显示韩国存在指定机构内临时报销探索，具体需按产品核验。","支付"]
+      ]},
+      {country:"中国及海南", summary:"中国尚无专门 DTx 独立法规，主要按医疗器械软件监管推进；海南率先从产业、试用和商业保险支付侧进行系统探索。", rows:[
+        ["《移动医疗器械注册技术审查指导原则》","2017 年 NMPA 发布，是当前 DTx 审批的重要参考依据。","审批、监管"],
+        ["术康 APP 获批","2020 年我国首款 DTx 产品获批，医生可作为处方开具。","产品审批、处方化"],
+        ["《“十四五”生物经济发展规划》","2021 年国家发改委印发，提出拓展 DTx 等先进治疗技术临床应用。","国家规划"],
+        ["《关于数字疗法的监管思考》","2021 年 NMPA 发表，提出需在数字医疗监管框架下明确 DTx 监管要求。","监管思路"],
+        ["数字疗法工作组","2022 年人工智能医疗器械创新合作平台成立，研究监管模式、关键指标和评价体系。","标准、评价"],
+        ["《海南省数字健康“十四五”发展规划》","2022 年 1 月，将探索 DTx 先行试用列入省级规划。","地方试点"],
+        ["《海南省加快推进 DTx 产业发展的若干措施》","2022 年 10 月，围绕六大方面提出 21 条措施，支持全周期发展。","产业支持"],
+        ["纳入商业保险通知","2022 年 10 月，海南探索推荐 DTx 产品纳入商业保险。","支付、商业保险"],
+        ["《康复类数字疗法软件产品分类界定指导原则（征求意见稿）》","2023 年发布，用于指导康复类 DTx 管理属性和类别判定。","分类界定、监管"]
+      ]}
+    ];
+
+    const dialog = document.getElementById("detailDialog");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalBody = document.getElementById("modalBody");
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function openModal(title, sub, body) {
+      modalTitle.textContent = title;
+      modalSub.textContent = sub || "";
+      modalBody.innerHTML = body;
+      dialog.showModal();
+    }
+
+    function renderAreas() {
+      const grid = document.getElementById("areaGrid");
+      grid.innerHTML = areas.map((a, i) => `
+        <button class="card item" type="button" data-area="${i}">
+          <div class="country-head"><h3>${esc(a.name)}</h3><span class="pill">文献场景</span></div>
+          <p class="meta">${esc(a.docs)}</p>
+          <div class="tagrow">${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        </button>`).join("");
+      grid.querySelectorAll("[data-area]").forEach(btn => btn.addEventListener("click", () => {
+        const a = areas[Number(btn.dataset.area)];
+        openModal(a.name, a.docs, `
+          <div class="facts">
+            <div class="fact"><b>典型人群</b>${esc(a.people)}</div>
+            <div class="fact"><b>使用场景</b>${esc(a.scene)}</div>
+            <div class="fact"><b>干预方式</b>${esc(a.intervention)}</div>
+            <div class="fact"><b>价值</b>${esc(a.value)}</div>
+            <div class="fact"><b>文献提示</b>${esc(a.evidence)}</div>
+          </div>`);
+      }));
+    }
+
+    function renderProducts(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const grid = document.getElementById("productGrid");
+      const list = products.filter(p => [p.name,p.company,p.area,p.country,p.year,p.status,p.scene].join(" ").toLowerCase().includes(q));
+      grid.innerHTML = list.map((p, i) => `
+        <button class="card item" type="button" data-product="${products.indexOf(p)}">
+          <img class="product-img" src="${esc(p.image)}" alt="${esc(p.name)} 产品图片" loading="lazy">
+          <h3>${esc(p.name)}</h3>
+          <p class="meta">${esc(p.company)} · ${esc(p.area)}</p>
+          <div class="tagrow">
+            <span class="tag">${esc(p.country)}</span>
+            <span class="tag blue">${esc(p.year)}</span>
+          </div>
+        </button>`).join("");
+      grid.querySelectorAll("[data-product]").forEach(btn => btn.addEventListener("click", () => {
+        const p = products[Number(btn.dataset.product)];
+        openModal(p.name, `${p.company} · ${p.area}`, `
+          <div class="detail-layout">
+            <img src="${esc(p.image)}" alt="${esc(p.name)} 产品图片">
+            <div class="facts">
+              <div class="fact"><b>国家/地区</b>${esc(p.country)}</div>
+              <div class="fact"><b>获批/准入年份</b>${esc(p.year)}</div>
+              <div class="fact"><b>获批或准入状态</b>${esc(p.status)}</div>
+              <div class="fact"><b>使用场景</b>${esc(p.scene)}</div>
+              <div class="fact"><b>干预机制</b>${esc(p.mechanism)}</div>
+              <div class="fact"><b>支付情况</b>${esc(p.payment)}</div>
+              <div class="fact"><b>来源链接</b><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></div>
+            </div>
+          </div>`);
+      }));
+    }
+
+    function renderPolicies() {
+      const grid = document.getElementById("policyGrid");
+      grid.innerHTML = policies.map((p, i) => `
+        <button class="card item" type="button" data-policy="${i}">
+          <div class="country-head"><h3>${esc(p.country)}</h3><span class="pill">政策表</span></div>
+          <p class="meta">${esc(p.summary)}</p>
+        </button>`).join("");
+      grid.querySelectorAll("[data-policy]").forEach(btn => btn.addEventListener("click", () => {
+        const p = policies[Number(btn.dataset.policy)];
+        openModal(p.country, "相关政策法规、审批监管与支付路径", `
+          <div class="fact" style="margin-bottom:12px"><b>总结</b>${esc(p.summary)}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>政策/机制</th><th>核心内容</th><th>涉及环节</th></tr></thead>
+              <tbody>${p.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>`);
+      }));
+    }
+
+    document.getElementById("productSearch").addEventListener("input", e => renderProducts(e.target.value));
+    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      const rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    });
+
+    renderAreas();
+    renderProducts();
+    renderPolicies();
+  </script>
+</body>
+</html>
